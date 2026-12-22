@@ -6,19 +6,27 @@ class Solution {
         ArrayList<String> list = new ArrayList<>();
         for(String r : record){
             String s[] = r.split(" ");
-            if(s[0].equals("Enter") || s[0].equals("Change")){
+            if(s[0].equals("Enter")){
+                map.put(s[1], s[2]);
+                list.add(s[0] + " " + s[1]);
+            }
+            else if(s[0].equals("Leave")){
+                list.add(s[0] + " " + s[1]);
+            }
+            else if(s[0].equals("Change")){
                 map.put(s[1], s[2]);
             }
         }
-        for(String r : record){
-            String s[] = r.split(" ");
+        answer = new String[list.size()];
+        for(int i = 0; i < list.size(); i++){
+            String s[] = list.get(i).split(" ");
             if(s[0].equals("Enter")){
-                list.add(map.get(s[1]) + "님이 들어왔습니다.");
+                answer[i] = map.get(s[1]) + "님이 들어왔습니다.";
             }
             else if(s[0].equals("Leave")){
-                list.add(map.get(s[1]) + "님이 나갔습니다.");
+                answer[i] = map.get(s[1]) + "님이 나갔습니다.";
             }
         }
-        return list.toArray(new String[0]);
+        return answer;
     }
 }
