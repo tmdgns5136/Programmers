@@ -25,6 +25,7 @@
 //System.out.println(var);		       				   // 문자열 1개 출력하는 예제
 //System.out.println(AB);		       				     // long 변수 1개 출력하는 예제
 /////////////////////////////////////////////////////////////////////////////////////////////
+import java.util.Scanner;
 import java.util.*;
 import java.io.FileInputStream;
 
@@ -67,31 +68,30 @@ class Solution
 			}
 			System.out.println("#" + test_case);
 			String s[][] = new String[3][n];
-            for(int i = 0; i < 3; i++){
-            	Arrays.fill(s[i], "");
-            }
+			for(int i = 0; i < 3; i++) {
+				Arrays.fill(s[i], "");
+			}
 			// 90도
 			for(int i = 0; i < n; i++) {
-				for(int j = n-1; j >= 0; j--) {
+				for(int j = n-1; j >=0; j--) {
 					s[0][i] += arr[j][i];
 				}
 				s[0][i] += " ";
 			}
 			// 180도
-			for(int i = n-1; i >= 0; i--) {
-				for(int j = n-1; j >= 0; j--) {
-					s[1][n - (i+1)] += arr[i][j];
+			for(int i = 0; i < n; i++) {
+				for(int j = n-1; j >=0; j--) {
+					s[1][i] += arr[n-1-i][j];
 				}
-				s[1][n - (i+1)] += " ";
+				s[1][i] += " ";
 			}
 			// 270도
-			for(int i = n-1; i >= 0; i--) {
+			for(int i = 0; i < n; i++) {
 				for(int j = 0; j < n; j++) {
-					s[2][n - (i+1)] += arr[j][i];
+					s[2][i] += arr[j][n-1-i];
 				}
-				s[2][n - (i+1)] += " ";
+				s[2][i] += " ";
 			}
-
 			for(int i = 0; i < n; i++) {
 				for(int j = 0; j < 3; j++) {
 					System.out.print(s[j][i]);
