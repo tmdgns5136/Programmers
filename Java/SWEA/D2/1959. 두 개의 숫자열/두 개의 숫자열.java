@@ -60,41 +60,34 @@ class Solution
 		
 			int n = sc.nextInt();
 			int m = sc.nextInt();
-			int max = 0;
-			int a[] = new int[n];
-			int b[] = new int[m];
+			int arr1[] = new int[n];
+			int arr2[] = new int[m];
 			for(int i = 0; i < n; i++) {
-				a[i] = sc.nextInt();
+				arr1[i] = sc.nextInt();
 			}
 			for(int i = 0; i < m; i++) {
-				b[i] = sc.nextInt();
+				arr2[i] = sc.nextInt();
 			}
-			
-			if(n < m) {
+			int answer = 0;
+			if(m > n) {
 				for(int i = 0; i <= m-n; i++) {
-					int sum = 0;
+					int max = 0;
 					for(int j = 0; j < n; j++) {
-						sum += a[j] * b[i+j];
+						max += (arr1[j] * arr2[i+j]);
 					}
-					max = Math.max(max, sum);
-				}
-			}
-			else if(n > m) {
-				for(int i = 0; i <= n-m; i++) {
-					int sum = 0;
-					for(int j = 0; j < m; j++) {
-						sum += a[i+j] * b[j];
-					}
-					max = Math.max(max, sum);
+					answer = Math.max(max, answer);
 				}
 			}
 			else {
-				for(int i = 0; i < n; i++) {
-					max += a[i] * b[i];
+				for(int i = 0; i <= n-m; i++) {
+					int max = 0;
+					for(int j = 0; j < m; j++) {
+						max += (arr1[i+j] * arr2[j]);
+					}
+					answer = Math.max(max, answer);
 				}
 			}
-			
-			System.out.println("#" + test_case + " " + max);
+			System.out.println("#" + test_case + " " + answer);
 
 		}
 	}
